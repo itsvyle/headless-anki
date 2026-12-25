@@ -42,13 +42,12 @@ To quickly build the image yourself, issue:
 docker build --progress=plain . -t headless-anki:custom
 ```
 
-Different versions of each component (Anki, QT, AnkiConnect) can be installed.  
+Different versions of each component (Anki, AnkiConnect) can be installed.  
 Supply those versions as build flags:
 ```bash
 docker build \
     --build-arg ANKICONNECT_VERSION=26.12.7.0 \
     --build-arg ANKI_VERSION=25.02.7 \
-    --build-arg QT_VERSION=6 \
     -t headless-anki:custom \
     .
 ```
