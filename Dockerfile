@@ -31,10 +31,12 @@ RUN set -eux; \
     curl -fL "https://github.com/FooSoft/anki-connect/archive/refs/tags/${ANKICONNECT_VERSION}.tar.gz" \
         | tar -xz -C /app/anki-connect --strip-components=1
 
+
+
+
 # --- Final stage ---
 FROM debian:13-slim
 
-# Dependencies
 RUN apt-get update && apt-get install --no-install-recommends -y \
         ca-certificates jq mpv \
         libnss3 libxcb-xinerama0 libxcb-cursor0 \
@@ -42,6 +44,8 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
         libxcomposite1 libxdamage1 libxtst6 libxkbcommon0 libxkbfile1 \
         libwebpdemux2 libminizip1t64 \
     && rm -rf /var/lib/apt/lists/*
+
+# Dependencies
 
 ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
 
