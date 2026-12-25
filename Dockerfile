@@ -1,21 +1,28 @@
 ARG ANKICONNECT_VERSION=25.11.9.0
 ARG ANKI_VERSION=26.05
-ARG ARCH=x86_64
 
 # --- Build: Install Anki and AnkiConnect ---
 FROM debian:13-slim AS build
 ARG ANKICONNECT_VERSION
 ARG ANKI_VERSION
-ARG ARCH
+# Target platform architecture (amd64/arm64), populated automatically by BuildKit;
+# falls back to `uname -m` when building without BuildKit.
+ARG TARGETARCH
 
 RUN apt-get update && apt-get install --no-install-recommends -y \
         ca-certificates curl zstd \
     && rm -rf /var/lib/apt/lists/*
 
 RUN set -eux; \
+    build_arch="${TARGETARCH:-$(uname -m)}"; \
+    case "${build_arch}" in \
+        amd64|x86_64) anki_arch=x86_64 ;; \
+        arm64|aarch64) anki_arch=aarch64 ;; \
+        *) echo "Unsupported architecture: ${build_arch}" >&2; exit 1 ;; \
+    esac; \
     # Anki desktop bundle -> /usr/local
     curl -fL -o /tmp/anki.tar.zst \
-        "https://github.com/ankitects/anki/releases/download/${ANKI_VERSION}/anki-${ANKI_VERSION}-linux-${ARCH}.tar.zst"; \
+        "https://github.com/ankitects/anki/releases/download/${ANKI_VERSION}/anki-${ANKI_VERSION}-linux-${anki_arch}.tar.zst"; \
     mkdir -p /tmp/anki; \
     tar -x --zstd -f /tmp/anki.tar.zst -C /tmp/anki --strip-components=1; \
     ( cd /tmp/anki && sed 's/xdg-mime/#/' install.sh | bash - ); \
