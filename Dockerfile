@@ -1,4 +1,4 @@
-ARG ANKICONNECT_VERSION=25.11.9.0
+ARG ANKICONNECT_VERSION=26.12.7.0
 ARG ANKI_VERSION=26.05
 
 # --- Build: Install Anki and AnkiConnect ---
@@ -28,7 +28,7 @@ RUN set -eux; \
     ( cd /tmp/anki && sed 's/xdg-mime/#/' install.sh | bash - ); \
     # AnkiConnect plugin
     mkdir -p /app/anki-connect; \
-    curl -fL "https://git.sr.ht/~foosoft/anki-connect/archive/${ANKICONNECT_VERSION}.tar.gz" \
+    curl -fL "https://github.com/FooSoft/anki-connect/archive/refs/tags/${ANKICONNECT_VERSION}.tar.gz" \
         | tar -xz -C /app/anki-connect --strip-components=1
 
 # --- Final stage ---

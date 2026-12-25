@@ -46,7 +46,7 @@ Different versions of each component (Anki, QT, AnkiConnect) can be installed.
 Supply those versions as build flags:
 ```bash
 docker build \
-    --build-arg ANKICONNECT_VERSION=25.11.9.0 \
+    --build-arg ANKICONNECT_VERSION=26.12.7.0 \
     --build-arg ANKI_VERSION=25.02.7 \
     --build-arg QT_VERSION=6 \
     -t headless-anki:custom \
@@ -55,4 +55,4 @@ docker build \
 
 For available versions, refer to:
 - [Anki GitHub releases](https://github.com/ankitects/anki/releases)
-- [AnkiConnect releases](https://git.sr.ht/~foosoft/anki-connect/refs)
+- [AnkiConnect releases](https://github.com/FooSoft/anki-connect/tags)
