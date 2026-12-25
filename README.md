@@ -10,7 +10,7 @@ This repository is based on [ThisIsntTheWay/headless-anki](https://github.com/Th
 - AnkiConnect releases pulled from its GitHub mirror instead of the now-unused sr.ht source, with the default version bumped to `26.12.7.0`
 - The `libwebpdemux2` and `libminizip1t64` runtime libraries required by the newer Anki build
 - A corrected README (removed a stale `QT_VERSION` build-arg reference that no longer exists in the Dockerfile)
-- A multi-arch GHCR publish workflow, on the `ghcr-workflow` branch
+- A multi-arch GHCR publish workflow (`.github/workflows/ghcr.yaml`)
 
 The following volumes are exposed and can be mounted by the user:
 - `/data`: Anki data (Profile, decks etc.).
