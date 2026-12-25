@@ -4,6 +4,14 @@ Useful in automation workflows.
 
 The default user profile is as barebones as it can get.
 
+## About this fork
+This repository is based on [ThisIsntTheWay/headless-anki](https://github.com/ThisIsntTheWay/headless-anki), later maintained at [itsvyle/headless-anki](https://github.com/itsvyle/headless-anki). This fork ([Dart120/headless-anki](https://github.com/Dart120/headless-anki)) adds:
+- Automatic build-architecture detection (`TARGETARCH`, with a `uname -m` fallback) so amd64 and arm64 images can be built without a manual `ARCH` build-arg
+- AnkiConnect releases pulled from its GitHub mirror instead of the now-unused sr.ht source, with the default version bumped to `26.12.7.0`
+- The `libwebpdemux2` and `libminizip1t64` runtime libraries required by the newer Anki build
+- A corrected README (removed a stale `QT_VERSION` build-arg reference that no longer exists in the Dockerfile)
+- A multi-arch GHCR publish workflow, on the `ghcr-workflow` branch
+
 The following volumes are exposed and can be mounted by the user:
 - `/data`: Anki data (Profile, decks etc.).
 - `/export`: Path that can be used for exporting Anki decks, e.g. using the AnkiConnect API.
